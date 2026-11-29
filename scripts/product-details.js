@@ -208,7 +208,7 @@ DescriptionTab.addEventListener("click", () => {
   else {
     const url = new URL(window.location.href);
     url.searchParams.set("tab", "DescriptionTab");
-    window.history.pushState({}, "", url);
+    window.history.replaceState({}, "", url);
   }
 });
 reviewsTab.addEventListener("click", () => {
@@ -220,7 +220,7 @@ reviewsTab.addEventListener("click", () => {
   else {
     const url = new URL(window.location.href);
     url.searchParams.set("tab", "reviewsTab");
-    window.history.pushState({}, "", url);
+    window.history.replaceState({}, "", url);
   }
 });
 
@@ -234,7 +234,7 @@ specificationsTab.addEventListener("click", () => {
   else {
     const url = new URL(window.location.href);
     url.searchParams.set("tab", "specificationsTab");
-    window.history.pushState({}, "", url);
+    window.history.replaceState({}, "", url);
   }
 });
 function thumbnailChanging(thumbnail) {
