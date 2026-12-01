@@ -70,8 +70,8 @@ main {
 
 #products {
     display: flex;
-    gap: 20px;
-    justify-content: space-between;
+    gap: 15px;
+    justify-content: space-around;
 }
 
 .product {
@@ -81,65 +81,12 @@ main {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
 }
 
-.empty-state {
-    border: dotted 2px black;
-    width: 70%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border-radius: 0.5rem;
-    text-align: center;
-}
-
-.empty-state img {
-    width: 90px;
-    margin-top: 15px;
-}
-
-.empty-state p {
-    color: var(--tags);
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-size: 13px;
-}
-
-#cart {
-    display: flex;
-    justify-content: center;
-}
-
-#Shopping-cart-title {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 25px;
-}
-
-.clear-all-btn {
-    width: 70px;
-    height: 35px;
-    border-radius: 0.5rem;
-    background-color: #ffff;
-    color: var(--tags);
-    border: 2px solid var(--tags);
-    transition: color, transform;
-    transition-duration: 0.3s;
-    display: none;
-}
-
-#Shopping-cart-title h2 {
-    margin-top: 0;
-}
-
-p {
-    color: var(--tags);
-    font-weight: bold;
-}
-
 .product-img {
     width: 250px;
-    height: 300px;
+    height: 250px;
     border-top-right-radius: 1rem;
     border-top-left-radius: 1rem;
+
 }
 
 .product-footer {
@@ -163,6 +110,7 @@ p {
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
     transition: color, transform;
     transition-duration: 0.3s;
+    color: #fff;
 }
 
 .add-to-cart-btn:hover {
@@ -192,7 +140,7 @@ p {
     font-size: 13px;
 }
 
-#cart-box {
+/* #cart-box {
     background-color: #fff;
     border: 1px var(--tags);
     border-radius: 1rem;
@@ -293,7 +241,7 @@ p {
 .product-in-cart-btn:active {
     background-color: #dc9b9b;
     color: #e86464;
-}
+} */
 
 .dis-none {
     display: none;
@@ -355,7 +303,8 @@ p {
     text-align: center;
     margin: 0;
 }
-.product-detailes-link{
+
+.product-detailes-link {
     text-decoration: none;
     color: black;
 }
