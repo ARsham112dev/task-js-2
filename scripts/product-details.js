@@ -1,19 +1,26 @@
 import { products } from "./modules/products.js";
 
-let selectedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
-let shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
-let cartCount = Number(localStorage.getItem("cartCount")) || 0;
+const selectedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
+const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+// let cartCount = Number(shoppingCart.lenth)
 let allThumbnails;
+let subTotalPrice = 0;
+let productInCartRemBtn;
+let productInCartDiv;
+let productInCartFooter;
+
 // add to cart btn replace with Quantity box
-function addToCartHiding() {
+function addToCartHiding(product) {
+  // const selectedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
   productAddToCartBtn.classList.add("dis-none");
   productQuantityBox.classList.remove("dis-none");
   productQuantityBox.classList.add("dis-flex");
-  productQuantityValue.textContent = selectedProduct.productCount;
+  productQuantityValue.textContent = product.productCount;
 }
 // checking selectedTab
 function renderTab(tab) {
-  if (tab === "DescriptionTab") {
+  const selectedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
+  if (tab === "descriptionTab") {
     tabContent.textContent = selectedProduct.tabContent;
   } else if (tab === "reviewsTab") {
     tabContent.textContent =
@@ -25,21 +32,22 @@ function renderTab(tab) {
 
 // shopping Count Increase
 // DOM
+const wholeCartPrice = document.querySelector(".sub-total-price");
+const subTotal = document.querySelector(".sub-total");
+const cartValueCount = document.getElementById("cart-value-number");
+const cart = document.getElementById("cart");
+const emptyState = document.querySelector(".empty-state");
+const clearAllBtn = document.querySelector(".clear-all-btn");
 const myHeaderCartCount = document.getElementById("my-cart-number");
 const productSection = document.getElementById("product");
 const productImgs = document.getElementById("product-imgs");
 const productDetails = document.getElementById("product-details");
 const tabsContainer = document.querySelector(".tabs");
-const DescriptionTab = document.getElementById("Description-tab");
-const reviewsTab = document.getElementById("reviews-tab");
-const specificationsTab = document.getElementById("specifications-tab");
+const descriptionTab = document.querySelector(".Description-tab");
+const reviewsTab = document.querySelector(".reviews-tab");
+const specificationsTab = document.querySelector(".specifications-tab");
 const tabContent = document.getElementById("tab-content");
-// checking cartCount
-if (cartCount === 0) {
-  myHeaderCartCount.textContent = 0;
-} else {
-  myHeaderCartCount.textContent = cartCount;
-}
+
 // creating Product Imgs Elements
 const creatMainImgContainer = document.createElement("section");
 const creatMainImg = document.createElement("img");
@@ -51,7 +59,7 @@ const creatThumbnail4 = document.createElement("img");
 
 // changing the Tab
 const params = new URLSearchParams(window.location.search);
-const currentTab = params.get("tab") || "DescriptionTab";
+const currentTab = params.get("tab") || "descriptionTab";
 renderTab(currentTab);
 
 // Gallery rendering
@@ -180,40 +188,61 @@ productQuantityDecreaseBtn.className = "product-quantity-decreasebtn";
 productQuantityDecreaseBtn.id = selectedProduct.id;
 
 // Add to Cart Event Listener
-if (selectedProduct.productCount > 0) {
-  addToCartHiding();
-} else {
-  // Add to Cart Event Listener
-  productAddToCartBtn.addEventListener("click", () => {
-    selectedProduct.productCount++;
-    localStorage.setItem("selectedProduct", JSON.stringify(selectedProduct));
-    const shoppingProduct = products.find((p) => p.id === selectedProduct.id);
-    if (shoppingProduct) {
-      shoppingProduct.productCount++;
-      shoppingCart.push(shoppingProduct);
-      localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
-    }
-    cartCount++;
-    localStorage.setItem("cartCount", cartCount);
-    myHeaderCartCount.textContent = cartCount;
-    addToCartHiding();
-  });
-}
+window.addEventListener("pageshow", () => {
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+  const selectedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
+  const savedProduct = shoppingCart.find((p) => p.id === selectedProduct.id);
 
-DescriptionTab.addEventListener("click", () => {
+  // checking cartCount
+  const cartCount = Number(shoppingCart.length);
+  if (cartCount === 0) {
+    myHeaderCartCount.textContent = 0;
+  } else {
+    myHeaderCartCount.textContent = cartCount;
+  }
+
+  if (savedProduct?.productCount > 0) {
+    addToCartHiding(savedProduct);
+  } else {
+    // Add to Cart Event Listener
+    productAddToCartBtn.addEventListener("click", () => {
+      let cartCount = Number(shoppingCart.length);
+      myHeaderCartCount.textContent = cartCount;
+      const selectedProduct = JSON.parse(
+        localStorage.getItem("selectedProduct"),
+      );
+      selectedProduct.productCount++;
+      localStorage.setItem("selectedProduct", JSON.stringify(selectedProduct));
+      shoppingCart.push(selectedProduct);
+      localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
+      cartCount++;
+      myHeaderCartCount.textContent = cartCount;
+      addToCartHiding(selectedProduct);
+      productQuantityValue.textContent = selectedProduct.productCount;
+    });
+  }
+});
+
+descriptionTab.addEventListener("click", () => {
   tabContent.textContent = selectedProduct.tabContent;
+  specificationsTab.classList.remove("activated-tab");
+  reviewsTab.classList.remove("activated-tab");
+  descriptionTab.classList.add("activated-tab");
   const params = new URLSearchParams(window.location.search);
   const tab = params.get("tab");
-  if (tab === "DescriptionTab") return;
+  if (tab === "descriptionTab") return;
   else {
     const url = new URL(window.location.href);
-    url.searchParams.set("tab", "DescriptionTab");
+    url.searchParams.set("tab", "descriptionTab");
     window.history.replaceState({}, "", url);
   }
 });
 reviewsTab.addEventListener("click", () => {
   tabContent.textContent =
     "sorry sir, the costumers have not told their experience";
+  descriptionTab.classList.remove("activated-tab");
+  specificationsTab.classList.remove("activated-tab");
+  reviewsTab.classList.add("activated-tab");
   const params = new URLSearchParams(window.location.search);
   const tab = params.get("tab");
   if (tab === "reviewsTab") return;
@@ -225,9 +254,10 @@ reviewsTab.addEventListener("click", () => {
 });
 
 specificationsTab.addEventListener("click", () => {
-  console.log(selectedProduct.specifications);
-  console.log(tabContent);
   tabContent.textContent = selectedProduct.specifications;
+  reviewsTab.classList.remove("activated-tab");
+  descriptionTab.classList.remove("activated-tab");
+  specificationsTab.classList.add("activated-tab");
   const params = new URLSearchParams(window.location.search);
   const tab = params.get("tab");
   if (tab === "specificationsTab") return;
@@ -238,17 +268,19 @@ specificationsTab.addEventListener("click", () => {
   }
 });
 function thumbnailChanging(thumbnail) {
-    thumbnail.addEventListener("click", () => {
-      allThumbnails.forEach((item) => {
-        item.classList.remove("activated-thumbnail");
-      });
-      mainImg.src = thumbnail.src;
-      thumbnail.classList.add("activated-thumbnail");
+  thumbnail.addEventListener("click", () => {
+    allThumbnails.forEach((item) => {
+      item.classList.remove("activated-thumbnail");
     });
+    mainImg.src = thumbnail.src;
+    thumbnail.classList.add("activated-thumbnail");
+  });
 }
 allThumbnails = document.querySelectorAll(".thumbnail");
-const defaultThumbnail = [...allThumbnails].find((img) => img.src === mainImg.src)
-defaultThumbnail.classList.add("activated-thumbnail")
+const defaultThumbnail = [...allThumbnails].find(
+  (img) => img.src === mainImg.src,
+);
+defaultThumbnail.classList.add("activated-thumbnail");
 allThumbnails.forEach((thumbnail) => {
   thumbnailChanging(thumbnail);
 });
