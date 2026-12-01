@@ -2,41 +2,23 @@
 import { products } from "./modules/products.js";
 
 // Shopping Cart Variables
-let shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
-let subTotalPrice = 0;
-let productInCartRemBtn;
+const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
 let addToCartBtn;
-let cartCount = 0;
-let productInCartDiv;
-let productInCartFooter;
+let cartCount = Number(shoppingCart.length);
 let allAddButtons;
 let allIncreaseBtns;
 let allDecreaseBtns;
 let allRedirectLinks;
 
 // DOM Elements
-const cart = document.getElementById("cart");
 const productsSec = document.getElementById("products");
-const cartValueCount = document.getElementById("cart-value-number");
 const myCartCartCount = document.getElementById("my-cart-number");
-const clearAllBtn = document.querySelector(".clear-all-btn");
-const emptyState = document.querySelector(".empty-state");
-const subTotal = document.querySelector(".sub-total");
-const wholeCartPrice = document.querySelector(".sub-total-price");
 
 // Product Quantity Management
 function productCountIncrease(event) {
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
   const productId = event.target.id;
-  const selectedProduct = products.find((p) => p.id === productId);
-  selectedProduct.productCount++;
-  shoppingCart.find((p) => p.id === productId).productCount =
-    selectedProduct.productCount;
-  localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
-  const savedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
-  if (savedProduct?.id === productId) {
-    savedProduct.productCount = selectedProduct.productCount;
-    localStorage.setItem("selectedProduct", JSON.stringify(savedProduct));
-  }
+  const selectedProduct = shoppingCart.find((p) => p.id === productId);
   document.getElementById(`${productId}-count`).textContent =
     selectedProduct.productCount;
 }
@@ -46,19 +28,27 @@ function getEventId(event) {
 
 // Cart Item Management
 function addToShoppingCart(id) {
-  const item = products.find((P) => P.id === id);
-  shoppingCart.push(item);
-  localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
-  clearAllBtn.classList.add("dis-block");
-  emptyState.classList.remove("dis-flex");
-  emptyState.classList.add("dis-none");
-  cart.classList.remove("dir-row");
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+  const item = products.find((p) => p.id === id);
+  const checkCart = shoppingCart.find((p) => p.id === id);
+  if (!checkCart) {
+    shoppingCart.push({
+      ...item,
+      productCount: 1,
+    });
+    localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
+    const addBtn = document.querySelector(`.add-to-cart-btn[id="${id}"]`);
+    addBtn.classList.replace("dis-block", "dis-none");
+    const cartCount = Number(shoppingCart.length);
+    myCartCartCount.textContent = cartCount;
+  }
 }
 
 // Cart Price Management
 function cartPriceIncreas(event) {
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
   const productId = event.target.id;
-  const selectedProduct = products.find((p) => p.id === productId);
+  const selectedProduct = shoppingCart.find((p) => p.id === productId);
   subTotalPrice += selectedProduct.price;
   subTotal.classList.add("dis-flex");
   wholeCartPrice.textContent = `$${subTotalPrice}`;
@@ -70,21 +60,15 @@ function newCartPriceIncreas(product) {
   wholeCartPrice.textContent = `$${subTotalPrice}`;
 }
 // Cart Counter Management
-function shoppingCountIncrease() {
-  cartCount++;
-  localStorage.setItem("cartCount", cartCount);
-  cart.classList.add("dir-column");
-  cartValueCount.textContent = cartCount;
-  myCartCartCount.textContent = cartCount;
-}
 // Cart Item Rendering
-function productNaming(event) {
+function renderProductName(event) {
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
   const creatProductInCartName = document.createElement("p");
   const productInCartName = productInCartDiv.appendChild(
     creatProductInCartName,
   );
   const productId = event.target.id;
-  const selectedProduct = products.find((p) => p.id === productId);
+  const selectedProduct = shoppingCart.find((p) => p.id === productId);
   productInCartName.textContent = selectedProduct.pName;
   productInCartName.className = "product-in-cart-name";
 }
@@ -94,36 +78,40 @@ function renderCartItemFooter() {
   productInCartFooter.className = "creat-product-in-cart-price-rem-div";
 }
 function renderCartItemBox(event) {
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
   const creatProductInCartDiv = document.createElement("div");
   productInCartDiv = cart.appendChild(creatProductInCartDiv);
   productInCartDiv.className = "product-in-cart";
   const productId = event.target.id;
-  const selectedProduct = products.find((p) => p.id == productId);
+  const selectedProduct = shoppingCart.find((p) => p.id == productId);
   productInCartDiv.id = selectedProduct.id;
   return productInCartDiv;
 }
 function renderCartItemPrice(event) {
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
   const creatProductInCartPrice = document.createElement("p");
   const productInCartPrice = productInCartFooter.appendChild(
     creatProductInCartPrice,
   );
   const productId = event.target.id;
-  const selectedProduct = products.find((p) => p.id === productId);
+  const selectedProduct = shoppingCart.find((p) => p.id === productId);
   productInCartPrice.textContent = `$${selectedProduct.price}`;
   productInCartPrice.className = "creat-product-in-cart-price";
 }
 function renderCartItemRem(event) {
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
   const creatProductInCartRemBtn = document.createElement("button");
   productInCartRemBtn = productInCartFooter.appendChild(
     creatProductInCartRemBtn,
   );
   const productId = event.target.id;
-  const selectedProduct = products.find((p) => p.id === productId);
+  const selectedProduct = shoppingCart.find((p) => p.id === productId);
   productInCartRemBtn.textContent = "Remove";
   productInCartRemBtn.id = selectedProduct.id;
   productInCartRemBtn.className = "product-in-cart-btn";
 }
 function renderCartItemCount(event) {
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
   const creatCartItemCount = document.createElement("p");
   const cartItemCount = productInCartFooter.appendChild(creatCartItemCount);
   const productId = event.target.id;
@@ -136,179 +124,115 @@ function renderCartItemCount(event) {
 function shoppingCountDecrease() {
   if (cartCount > 0) {
     cartCount--;
-    localStorage.setItem("cartCount", cartCount);
+    // localStorage.setItem("cartCount", cartCount);
     myCartCartCount.textContent = cartCount;
     cartValueCount.textContent = cartCount;
   }
 }
 
 // Cart Price Decrease
-function cartPriceDecrease(event) {
-  const productId = event.target.id;
-  const selectedProduct = shoppingCart.find((p) => p.id === productId);
-  shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
-  shoppingCart.forEach((p) => {
-    subTotalPrice -= p.price * p.productCount;
-    let savedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
-    savedProduct.productCount = 0;
-    localStorage.setItem("selectedProduct", JSON.stringify(savedProduct));
-    localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
-  });
-}
-
 // Remove Cart Item
 function cartItemRem(event) {
-  const productId = event.target.id;
-  const selectedProduct = shoppingCart.find((p) => p.id === productId);
-  selectedProduct.productCount = 0;
-  shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
-  shoppingCart.forEach((p) => {
-      selectedProduct.productCount = 0;
-      const index = shoppingCart.findIndex((product) => product.id === p.id);
-      shoppingCart.splice(index, 1);
-      let savedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
-      if (savedProduct?.id === productId) {
-        savedProduct.productCount = 0;
-        localStorage.setItem("selectedProduct", JSON.stringify(savedProduct));
-        localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
-
-    }
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+  shoppingCart.map((item) => {
+    const selectedProduct = shoppingCart.find((p) => p.id === item.id);
+    if (!selectedProduct) return;
+    const index = shoppingCart.findIndex((p) => p.id === selectedProduct.id);
+    shoppingCart.splice(index, 1);
+    localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
+    const productInCartContainer = document.querySelector(
+      `.product-in-cart[id="${item.id}"`,
+    );
+    const addBtn = document.querySelector(
+      `.add-to-cart-btn[id="${item.id}"]`,
+    );
+    const quantityContainer = document.querySelector(
+      `.quantity-box[id="${item.id}"]`,
+    );
+    quantityContainer.classList.replace("dis-flex", "dis-none");
+    productInCartContainer.remove();
+    addBtn.classList.replace("dis-none", "dis-block");
+    document.getElementById(`${item.id}-count`).textContent =
+      selectedProduct.productCount;
+    const cartCount = Number(shoppingCart.length);
+    cartValueCount.textContent = cartCount;
+    myCartCartCount.textContent = cartCount;
   });
-  const productInCartDiv = document.querySelector(
-    `.product-in-cart[id="${productId}"]`,
-  );
-  const addButton = document.querySelector(
-    `.add-to-cart-btn[id="${productId}"]`,
-  );
-  const productCard = addButton.closest(".product");
-  const quantityBox = productCard.querySelector(".quantity-box");
-  quantityBox.classList.remove("dis-flex");
-  quantityBox.classList.add("dis-none");
-  const button = document.querySelector(`.add-to-cart-btn[id=${productId}]`);
-  button.classList.remove("dis-none");
-  productInCartDiv.remove();
-  const index = shoppingCart.findIndex((p) => p.id === productId);
-  shoppingCart.splice(index, 1);
-  localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
+  // const productId = event.target.id;
+  // const selectedProduct = shoppingCart.find((p) => p.id === productId);
+  // selectedProduct.productCount = 0;
+  // shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+  // shoppingCart.forEach((p) => {
+  //   selectedProduct.productCount = 0;
+  //   const index = shoppingCart.findIndex((product) => product.id === p.id);
+  //   shoppingCart[index].shoppingCart.splice(index, 1);
+  //   let savedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
+  //   if (savedProduct?.id === productId) {
+  //     savedProduct.productCount = 0;
+  //     localStorage.setItem("selectedProduct", JSON.stringify(savedProduct));
+  //     localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
+  //   }
+  // });
+  // const productInCartDiv = document.querySelector(
+  //   `.product-in-cart[id="${productId}"]`,
+  // );
+  // const addButton = document.querySelector(
+  //   `.add-to-cart-btn[id="${productId}"]`,
+  // );
+  // const productCard = addButton.closest(".product");
+  // const quantityBox = productCard.querySelector(".quantity-box");
+  // quantityBox.classList.remove("dis-flex");
+  // quantityBox.classList.add("dis-none");
+  // const button = document.querySelector(`.add-to-cart-btn[id=${productId}]`);
+  // button.classList.remove("dis-none");
+  // productInCartDiv.remove();
+  // const index = shoppingCart.findIndex((p) => p.id === productId);
+  // shoppingCart.splice(index, 1);
+  // localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
 }
 
 // Empty Cart State
-function emptyByRemBtn() {
-  clearAllBtn.classList.remove("dis-block");
-  clearAllBtn.classList.add("dis-none");
-  cart.classList.remove("dir-column");
-  cart.classList.add("dir-row");
-  emptyState.classList.remove("dis-none");
-  emptyState.classList.add("dis-flex");
-  subTotal.classList.remove("dis-flex");
-  subTotal.classList.add("dis-none");
-  wholeCartPrice.textContent = "$0";
-}
 
 // Clear All Cart Items
-function emptyCartByClearBtn() {
-  allAddButtons.forEach((button) => {
-    button.classList.remove("dis-none");
-    const productCard = button.closest(".product");
-    productCard.querySelector(".quantity-box").classList.remove("dis-flex");
-    productCard.querySelector(".quantity-box").classList.add("dis-none");
-    const selectedProduct = products.find((p) => p.id === button.id);
-    selectedProduct.productCount = 0;
-  });
-  document.querySelectorAll(".product-in-cart").forEach((item) => {
-    item.remove();
-  });
-  shoppingCart.length = 0;
-  localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
-  subTotalPrice = 0;
-  cartCount = 0;
-  localStorage.setItem("cartCount", cartCount);
-  isEmptyCart = true;
-  clearAllBtn.classList.remove("dis-block");
-  clearAllBtn.classList.add("dis-none");
-  cart.classList.remove("dir-column");
-  cart.classList.add("dir-row");
-  emptyState.classList.remove("dis-none");
-  emptyState.classList.add("dis-flex");
-  subTotal.classList.remove("dis-flex");
-  subTotal.classList.add("dis-none");
-  myCartCartCount.textContent = "0";
-
-  cartValueCount.textContent = "0";
-  wholeCartPrice.textContent = "$0";
-}
 function increaseButton(event) {
   const productId = event.target.id;
-  const product = products.find((p) => p.id === productId);
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+  const product = shoppingCart.find((p) => p.id === productId);
   product.productCount++;
-  shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
-  shoppingCart.find((p) => p.id === productId).productCount =
-    product.productCount;
   localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
-  const savedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
-  if (savedProduct?.id === productId) {
-    savedProduct.productCount = product.productCount;
-    localStorage.setItem("selectedProduct", JSON.stringify(savedProduct));
-  }
+
   document.getElementById(`${productId}-count`).textContent =
     product.productCount;
-  document.getElementById(`${productId}-cart-count`).textContent =
-    product.productCount;
-  subTotalPrice += product.price;
-  wholeCartPrice.textContent = `$${subTotalPrice}`;
 }
 function decreaseButton(event) {
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
   const productId = event.target.id;
-  const selectedProduct = products.find((p) => p.id === productId);
+  const selectedProduct = shoppingCart.find((p) => p.id === productId);
   selectedProduct.productCount--;
-  shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
-  shoppingCart.find((p) => p.id === productId).productCount =
-    selectedProduct.productCount;
   localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
-  let savedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
-  if (savedProduct?.id === productId) {
-    savedProduct.productCount = selectedProduct.productCount;
-    localStorage.setItem("selectedProduct", JSON.stringify(savedProduct));
-  }
   document.getElementById(`${productId}-count`).textContent =
     selectedProduct.productCount;
-  document.getElementById(`${productId}-cart-count`).textContent =
-    selectedProduct.productCount;
-  if (selectedProduct.id === productId) {
-    subTotalPrice -= selectedProduct.price;
-  } else if (savedProduct.id === productId) {
-    subTotalPrice -= savedProduct.price;
-    shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
-    shoppingCart.forEach((p) => {
-      if (p.productCount === 0) {
-        const index = shoppingCart.findIndex((product) => product.id === p.id);
-        shoppingCart.splice(index, 1);
-        let savedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
-        if (savedProduct?.id === productId) {
-          savedProduct.productCount = 0;
-          localStorage.setItem("selectedProduct", JSON.stringify(savedProduct));
-          localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
-        }
-      }
-    });
-  }
-  wholeCartPrice.textContent = `$${subTotalPrice}`;
 }
-function productCountZero(button, event) {
+function productCountZero(event) {
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
   const productId = event.target.id;
-  const selectedProduct = products.find((p) => p.id === productId);
-
-  if (selectedProduct.productCount === 0) {
-    shoppingCountDecrease();
-    const productCard = button.closest(".product");
-    productCard.querySelector(".quantity-box").classList.remove("dis-flex");
-    productCard.querySelector(".quantity-box").classList.add("dis-none");
-    productCard.querySelector(".add-to-cart-btn").classList.remove("dis-none");
-
-    document.querySelector(`.product-in-cart[id="${productId}"]`).remove();
-    const index = shoppingCart.findIndex((p) => p.id === productId);
+  const selectedProduct = shoppingCart.find((p) => p.id === productId);
+  if (selectedProduct && selectedProduct.productCount === 0) {
+    // const productInCartContainer = cart.querySelector(`product-in-cart[id="${selectedProduct.id}"]`)
+    // productInCartContainer.remove()
+    const addBtn = document.querySelector(
+      `.add-to-cart-btn[id="${productId}"]`,
+    );
+    addBtn.classList.replace("dis-none", "dis-block");
+    const index = shoppingCart.findIndex((p) => p.id === selectedProduct.id);
     shoppingCart.splice(index, 1);
     localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
+    const quantityBox = document.querySelector(
+      `.quantity-box[id="${selectedProduct.id}"]`,
+    );
+    quantityBox.classList.replace("dis-flex", "dis-none");
+    const cartCount = Number(shoppingCart.length);
+    myCartCartCount.textContent = cartCount;
   }
 }
 function findQuantityBox(button) {
@@ -318,59 +242,85 @@ function findQuantityBox(button) {
   quantityBox.classList.add("dis-flex");
 }
 
-function NewProductNaming(product) {
+function redirectRenderProductName(item) {
+  // const creatProductInCartName = document.createElement("p");
+  // const productInCartName = productInCartDiv.appendChild(
+  //   creatProductInCartName,
+  // );
+  // productInCartName.textContent = product.pName;
+  // productInCartName.className = "product-in-cart-name";
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
   const creatProductInCartName = document.createElement("p");
   const productInCartName = productInCartDiv.appendChild(
     creatProductInCartName,
   );
-  productInCartName.textContent = product.pName;
+  const productId = item.id;
+  const selectedProduct = shoppingCart.find((p) => p.id === productId);
+  productInCartName.textContent = selectedProduct.pName;
   productInCartName.className = "product-in-cart-name";
 }
-function redirectRenderCartItemBox(product) {
+function redirectRenderCartItemBox(item) {
+  // const creatProductInCartDiv = document.createElement("div");
+  // productInCartDiv = cart.appendChild(creatProductInCartDiv);
+  // productInCartDiv.className = "product-in-cart";
+  // productInCartDiv.id = product.id;
+  // return productInCartDiv;
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
   const creatProductInCartDiv = document.createElement("div");
   productInCartDiv = cart.appendChild(creatProductInCartDiv);
   productInCartDiv.className = "product-in-cart";
-  productInCartDiv.id = product.id;
+  const productId = item.id;
+  const selectedProduct = shoppingCart.find((p) => p.id == productId);
+  productInCartDiv.id = selectedProduct.id;
   return productInCartDiv;
 }
-function redirectRenderCartItemPrice(product) {
+function redirectRenderCartItemPrice(item) {
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
   const creatProductInCartPrice = document.createElement("p");
   const productInCartPrice = productInCartFooter.appendChild(
     creatProductInCartPrice,
   );
-  productInCartPrice.textContent = `$${product.price}`;
+  const productId = item.id;
+  const selectedProduct = shoppingCart.find((p) => p.id === productId);
+  productInCartPrice.textContent = `$${selectedProduct.price}`;
   productInCartPrice.className = "creat-product-in-cart-price";
 }
-function redirectRenderCartItemRem(product) {
+function redirectRenderCartItemRem(item) {
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
   const creatProductInCartRemBtn = document.createElement("button");
   productInCartRemBtn = productInCartFooter.appendChild(
     creatProductInCartRemBtn,
   );
+  const productId = item.id;
+  const selectedProduct = shoppingCart.find((p) => p.id === productId);
   productInCartRemBtn.textContent = "Remove";
-  productInCartRemBtn.id = product.id;
+  productInCartRemBtn.id = selectedProduct.id;
   productInCartRemBtn.className = "product-in-cart-btn";
 }
-function redirectRenderCartItemCount(product) {
+function redirectRenderCartItemCount(item) {
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
   const creatCartItemCount = document.createElement("p");
   const cartItemCount = productInCartFooter.appendChild(creatCartItemCount);
-  cartItemCount.textContent = product.productCount;
-  cartItemCount.id = `${product.id}-cart-count`;
+  const productId = item.id;
+  const selectedProduct = shoppingCart.find((p) => p.id === productId);
+  cartItemCount.textContent = selectedProduct.productCount;
+  cartItemCount.id = `${productId}-cart-count`;
 }
 
-function restoreCartItem(product) {
-  redirectRenderCartItemBox(product);
-  NewProductNaming(product);
-  renderCartItemFooter();
-  redirectRenderCartItemPrice(product);
-  redirectRenderCartItemRem(product);
-  redirectRenderCartItemCount(product);
-  newCartPriceIncreas(product);
-  clearAllBtn.classList.add("dis-block");
-  emptyState.classList.remove("dis-flex");
-  emptyState.classList.add("dis-none");
-  cart.classList.remove("dir-row");
-  cart.classList.add("dir-column");
-}
+// function restoreCartItem(item) {
+//   redirectRenderCartItemBox(item);
+//   redirectRenderProductName(item);
+//   renderCartItemFooter();
+//   redirectRenderCartItemPrice(item);
+//   redirectRenderCartItemRem(item);
+//   redirectRenderCartItemCount(item);
+//   newCartPriceIncreas(item);
+//   clearAllBtn.classList.add("dis-block");
+//   emptyState.classList.remove("dis-flex");
+//   emptyState.classList.add("dis-none");
+//   cart.classList.remove("dir-row");
+//   cart.classList.add("dir-column");
+// }
 // Render Product Cards
 products.map((product) => {
   const creatImg = document.createElement("img");
@@ -417,12 +367,13 @@ products.map((product) => {
   const quantityBox = productFooter.appendChild(creatQuantityBox);
   quantityBox.className = "quantity-box";
   quantityBox.classList.add("dis-none");
+  quantityBox.id = product.id;
   const quantityIncrease = quantityBox.appendChild(creatQuantityIncrease);
   quantityIncrease.className = "quantity-increase";
   quantityIncrease.id = product.id;
   quantityIncrease.textContent = "+";
   const quantityBoxValue = quantityBox.appendChild(creatQuantityBoxValue);
-  quantityBoxValue.textContent = product.productCount;
+  quantityBoxValue.textContent = 0;
   quantityBoxValue.id = `${product.id}-count`;
   const quantityDecrease = quantityBox.appendChild(creatQuantityDecrease);
   quantityDecrease.id = product.id;
@@ -447,55 +398,33 @@ allRedirectLinks.forEach((link) => {
 });
 window.addEventListener("pageshow", () => {
   // Restore cart count
-  cartCount = Number(localStorage.getItem("cartCount")) || 0;
-
-  myCartCartCount.textContent = cartCount;
-  cartValueCount.textContent = cartCount;
-
-  // Restore selected product
-  const savedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
-
-  if (!savedProduct) return;
-
-  const product = products.find((item) => item.id === savedProduct.id);
-
-  if (!product) return;
-
-  product.productCount = savedProduct.productCount;
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+  const newCartCount = shoppingCart.length || cartCount;
+  myCartCartCount.textContent = newCartCount;
 
   // Find selected product card
-  const productCard = [...document.querySelectorAll(".product")].find(
-    (card) => card.id === product.id,
-  );
+  if (shoppingCart.length > 0) {
+    shoppingCart.map((item) => {
+      const productCard = document.getElementById(item.id);
 
-  if (!productCard) return;
+      const addButton = productCard.querySelector(".add-to-cart-btn");
+      const quantityBox = productCard.querySelector(".quantity-box");
 
-  const addButton = productCard.querySelector(".add-to-cart-btn");
-  const quantityBox = productCard.querySelector(".quantity-box");
-  const productCountElement = productCard.querySelector(`#${product.id}-count`);
-  // const cartItemCount = productCard.querySelector(`${product.id}-cart-count`)
-  productCountElement.textContent = product.productCount;
-  // cartItemCount.textContent = product.productCount
+      addButton.classList.add("dis-none");
+      addButton.classList.remove("dis-block");
 
-  if (product.productCount > 0) {
-    addButton.classList.add("dis-none");
-    addButton.classList.remove("dis-block");
-
-    quantityBox.classList.remove("dis-none");
-    quantityBox.classList.add("dis-flex");
-    const existingCartItem = cart.querySelector(
-      `.product-in-cart[id="${product.id}"]`,
-    );
-
-    if (!existingCartItem) {
-      restoreCartItem(product);
-    }
-  } else {
-    addButton.classList.remove("dis-none");
-    addButton.classList.add("dis-block");
-
-    quantityBox.classList.add("dis-none");
-    quantityBox.classList.remove("dis-flex");
+      quantityBox.classList.remove("dis-none");
+      quantityBox.classList.add("dis-flex");
+      const productCountElement = productCard.querySelector(
+        `#${item.id}-count`,
+      );
+      productCountElement.textContent = item.productCount;
+      // const checkCart = cart.querySelector(`.product-in-cart[id="${item.id}"]`);
+      // if (!checkCart) {
+      //   restoreCartItem(item);
+      // }
+      localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
+    });
   }
 });
 // Add to Cart Event Listener
@@ -504,22 +433,18 @@ allAddButtons.forEach((button) => {
   button.addEventListener("click", (event) => {
     button.classList.add("dis-none");
     findQuantityBox(button);
-    shoppingCountIncrease();
     const id = getEventId(event);
     addToShoppingCart(id);
-    const productId = button.closest(".product").id;
-    const selectedProduct = products.find(
-      (product) => product.id === productId,
-    );
-    localStorage.setItem("selectedProduct", JSON.stringify(selectedProduct));
     productCountIncrease(event);
-    renderCartItemBox(event);
-    productNaming(event);
-    renderCartItemFooter();
-    renderCartItemPrice(event);
-    renderCartItemRem(event);
-    renderCartItemCount(event);
-    cartPriceIncreas(event);
+
+
+    // renderCartItemBox(event);
+    // renderProductName(event);
+    // renderCartItemFooter();
+    // renderCartItemPrice(event);
+    // renderCartItemRem(event);
+    // renderCartItemCount(event);
+    // cartPriceIncreas(event);
   });
 });
 
@@ -539,26 +464,27 @@ allIncreaseBtns.forEach((button) => {
 allDecreaseBtns.forEach((button) => {
   button.addEventListener("click", (event) => {
     decreaseButton(event);
-    productCountZero(button, event);
-    if (shoppingCart.length === 0) {
-      emptyByRemBtn();
-    }
+    productCountZero(event);
+    const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
   });
 });
 
 // Remove Item Event Listener
-cart.addEventListener("click", (event) => {
-  if (event.target.classList.contains("product-in-cart-btn")) {
-    cartPriceDecrease(event);
-    cartItemRem(event);
-    shoppingCountDecrease();
-    if (cartCount === 0) {
-      emptyByRemBtn();
-    }
-  }
-});
+// cart.addEventListener("click", (event) => {
+//   if (event.target.classList.contains("product-in-cart-btn")) {
+//     cartItemRem(event);
+//     cartPriceDecrease(event);
+
+//     shoppingCountDecrease();
+//     const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+//     const newCartCount = shoppingCart.length || cartCount;
+//     if (newCartCount === 0 && cartCount === 0) {
+//       emptyByRemBtn();
+//     }
+//   }
+// });
 
 // Clear All Event Listener
-clearAllBtn.addEventListener("click", () => {
-  emptyCartByClearBtn();
-});
+// clearAllBtn.addEventListener("click", () => {
+//   emptyCartByClearBtn();
+// });
