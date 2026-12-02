@@ -453,28 +453,7 @@ window.addEventListener("pageshow", () => {
     }
   });
 });
-//   } else if (item.productCount === 0) {
-//     console.log("000", item);
 
-//     const productCard = document.getElementById(item.id);
-
-//     const addButton = productCard.querySelector(".add-to-cart-btn");
-//     const quantityBox = productCard.querySelector(".quantity-box");
-//     addButton.classList.add("dis-block");
-//     addButton.classList.remove("dis-none");
-
-//     quantityBox.classList.remove("dis-flex");
-//     quantityBox.classList.add("dis-none");
-
-//     const productCountElement = productCard.querySelector(
-//       `#${item.id}-count`,
-//     );
-//     productCountElement.textContent = item.productCount;
-//   }
-
-//   localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
-// });
-// });
 // Add to Cart Event Listener
 allAddButtons = document.querySelectorAll(".add-to-cart-btn");
 allAddButtons.forEach((button) => {
@@ -516,22 +495,3 @@ allDecreaseBtns.forEach((button) => {
   });
 });
 
-// Remove Item Event Listener
-// cart.addEventListener("click", (event) => {
-//   if (event.target.classList.contains("product-in-cart-btn")) {
-//     cartItemRem(event);
-//     cartPriceDecrease(event);
-
-//     shoppingCountDecrease();
-//     const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
-//     const newCartCount = shoppingCart.length || cartCount;
-//     if (newCartCount === 0 && cartCount === 0) {
-//       emptyByRemBtn();
-//     }
-//   }
-// });
-
-// Clear All Event Listener
-// clearAllBtn.addEventListener("click", () => {
-//   emptyCartByClearBtn();
-// });
