@@ -207,7 +207,7 @@ main {
     color: black;
 }
 
-@media(min-width:720px) and (max-width:1024px) {
+@media(max-width:1024px) {
     main {
         display: flex;
         flex-direction: column;
@@ -280,9 +280,10 @@ main {
     }
 
     #products {
-        flex-direction: column;
-        gap: 15px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
         align-items: center;
+        gap: 15px;
     }
 
     .product {
@@ -313,5 +314,31 @@ main {
 
     .product-in-cart-name {
         font-size: 13px;
+    }
+
+    .product-topTitle {
+        font-size: 10px;
+        margin: 5px 0px;
+
+    }
+
+    .product-detailes-link h3 {
+        font-size: 15px;
+        white-space: nowrap;
+        margin: 5px 0px;
+
+    }
+
+    .product-subTitle {
+        font-size: 10px;
+        margin: 5px 0px;
+    }
+
+    .product-price {
+        font-size: 15px;
+    }
+    .add-to-cart-btn{
+        font-size: 10px;
+        height: 20px;
     }
 }
