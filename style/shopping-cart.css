@@ -1,0 +1,229 @@
+:root {
+    --tags: rgb(133, 228, 133);
+    --text-btn: rgb(61, 233, 78);
+}
+
+main{
+    display: flex;
+    justify-content: center;
+}
+
+body {
+    overflow-x: hidden;
+    width: 100%;
+    margin: 0;
+    background-color: #f7f6ea;
+}
+.empty-state {
+    width: 70%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    text-align: center;
+}
+
+.empty-state img {
+    width: 90px;
+    margin-top: 15px;
+}
+
+
+#cart {
+    display: flex;
+    justify-content: center;
+}
+
+#Shopping-cart-title {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.clear-all-btn {
+    width: 70px;
+    height: 35px;
+    border-radius: 0.5rem;
+    background-color: #ffff;
+    color: var(--tags);
+    border: 2px solid var(--tags);
+    transition: color, transform;
+    transition-duration: 0.3s;
+}
+
+#Shopping-cart-title h2 {
+    margin-top: 0;
+}
+
+p {
+    color: var(--tags);
+}
+
+#cart-box {
+    background-color: #fff;
+    border: 1px var(--tags);
+    border-radius: 1rem;
+    padding: 12px;
+    margin-top: 30px;
+    width: 50%;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+}
+
+#cart-box-toptitle {
+    font-size: 13px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: bold;
+    color: #729a6b;
+    letter-spacing: 2px;
+}
+
+#cart-value-number {
+    color: var(--tags);
+}
+
+.sub-total {
+    justify-content: space-between;
+    margin: 0px 10px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.sub-total h3 {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 15px;
+}
+
+.sub-total p {
+    color: black;
+    font-size: 20px;
+    color: #20730f;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.shopped-item-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    border-bottom: 2px solid #f7f6ea;
+}
+
+.shopped-item-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 13px;
+    align-items: center;
+}
+
+
+.shopped-item-name {
+    color: black;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 16px;
+}
+
+.shopped-item-price {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 15px;
+    color: black;
+}
+
+.shopped-item-btn {
+    height: 30px;
+    border-radius: 0.5rem;
+    border: none;
+    color: rgb(232, 114, 114);
+    background-color: #e2b5b5;
+    font-size: 13px;
+    transition: color, transform;
+    transition-duration: 0.3s;
+}
+
+.clear-all-btn:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+.clear-all-btn:active {
+    background-color: #9f9898;
+    color: #707170;
+}
+
+.product-in-cart-btn:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+.product-in-cart-btn:active {
+    background-color: #dc9b9b;
+    color: #e86464;
+}
+
+.empty-state p {
+    color: #1e293b;
+    font-weight: bold;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 0px 200px;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+header h1 span {
+    color: #20730f;
+}
+
+#my-cart {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+}
+
+#my-cart p {
+    color: black;
+    font-weight: bold;
+}
+
+#my-cart img {
+    width: 20px;
+}
+
+#my-cart-number {
+    display: flex;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: green;
+    color: #ffff;
+
+}
+.product-subTitle {
+    font-size: 13px;
+}
+
+.dis-none {
+    display: none;
+}
+
+.dis-block {
+    display: block;
+}
+
+.dis-flex {
+    display: flex;
+}
+
+.dir-column {
+    flex-direction: column;
+}
+
+.dir-row {
+    flex-direction: row;
+}
