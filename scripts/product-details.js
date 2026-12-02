@@ -4,40 +4,11 @@ const selectedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
 const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
 // let cartCount = Number(shoppingCart.lenth)
 let allThumbnails;
-let subTotalPrice = 0;
-let productInCartRemBtn;
-let productInCartDiv;
-let productInCartFooter;
-
-// add to cart btn replace with Quantity box
-function addToCartHiding(product) {
-  // const selectedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
-  productAddToCartBtn.classList.add("dis-none");
-  productQuantityBox.classList.remove("dis-none");
-  productQuantityBox.classList.add("dis-flex");
-  productQuantityValue.textContent = product.productCount;
-}
-// checking selectedTab
-function renderTab(tab) {
-  const selectedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
-  if (tab === "descriptionTab") {
-    tabContent.textContent = selectedProduct.tabContent;
-  } else if (tab === "reviewsTab") {
-    tabContent.textContent =
-      "sorry sir, the costumers have not told their experience";
-  } else if (tab === "specificationsTab") {
-    tabContent.textContent = selectedProduct.specifications;
-  }
-}
+let allIncreaseBtns;
+let allDecreaseBtns;
 
 // shopping Count Increase
 // DOM
-const wholeCartPrice = document.querySelector(".sub-total-price");
-const subTotal = document.querySelector(".sub-total");
-const cartValueCount = document.getElementById("cart-value-number");
-const cart = document.getElementById("cart");
-const emptyState = document.querySelector(".empty-state");
-const clearAllBtn = document.querySelector(".clear-all-btn");
 const myHeaderCartCount = document.getElementById("my-cart-number");
 const productSection = document.getElementById("product");
 const productImgs = document.getElementById("product-imgs");
@@ -186,6 +157,79 @@ const productQuantityDecreaseBtn = productQuantityBox.appendChild(
 productQuantityDecreaseBtn.textContent = "-";
 productQuantityDecreaseBtn.className = "product-quantity-decreasebtn";
 productQuantityDecreaseBtn.id = selectedProduct.id;
+// add to cart btn replace with Quantity box
+function addToCartHiding(product) {
+  // const selectedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
+  productAddToCartBtn.classList.add("dis-none");
+  productQuantityBox.classList.remove("dis-none");
+  productQuantityBox.classList.add("dis-flex");
+  productQuantityValue.textContent = product.productCount;
+}
+// checking selectedTab
+function renderTab(tab) {
+  const selectedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
+  if (tab === "descriptionTab") {
+    tabContent.textContent = selectedProduct.tabContent;
+  } else if (tab === "reviewsTab") {
+    tabContent.textContent =
+      "sorry sir, the costumers have not told their experience";
+  } else if (tab === "specificationsTab") {
+    tabContent.textContent = selectedProduct.specifications;
+  }
+}
+
+function addToShoppingCart() {
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+  let cartCount = Number(shoppingCart.length);
+  myHeaderCartCount.textContent = cartCount;
+  const selectedProduct = JSON.parse(localStorage.getItem("selectedProduct"))
+  const checkCart = shoppingCart.find((p) => p.id === selectedProduct.id);
+  if (!checkCart) {
+    const savedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
+    shoppingCart.push({
+      ...savedProduct,
+      productCount: 1,
+    });
+    localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
+    cartCount++;
+    myHeaderCartCount.textContent = cartCount;
+    productQuantityValue.textContent = 1;
+    productAddToCartBtn.classList.add("dis-none");
+    productQuantityBox.classList.replace("dis-none", "dis-flex");
+  }
+}
+
+function increaseButton(event) {
+  const productId = event.target.id;
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+  const product = shoppingCart.find((p) => p.id === productId);
+  product.productCount++;
+  localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
+
+  productQuantityValue.textContent = product.productCount;
+}
+function decreaseButton(event) {
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+  const productId = event.target.id;
+  const selectedProduct = shoppingCart.find((p) => p.id === productId);
+  selectedProduct.productCount--;
+  localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
+  productQuantityValue.textContent = selectedProduct.productCount;
+}
+function productCountZero(event) {
+  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+  const selectedProduct = shoppingCart.find((p) => p.id === event.target.id);
+  if (selectedProduct.productCount === 0) {
+    const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+    const index = shoppingCart.findIndex((p) => p.id === event.target.id);
+    shoppingCart.splice(index, 1);
+    localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
+    productQuantityBox.classList.replace("dis-flex", "dis-none");
+    productAddToCartBtn.classList.remove("dis-none");
+    const cartCount = Number(shoppingCart.length);
+    myHeaderCartCount.textContent = cartCount;
+  }
+}
 
 // Add to Cart Event Listener
 window.addEventListener("pageshow", () => {
@@ -202,25 +246,17 @@ window.addEventListener("pageshow", () => {
   }
 
   if (savedProduct?.productCount > 0) {
-    addToCartHiding(savedProduct);
-  } else {
-    // Add to Cart Event Listener
-    productAddToCartBtn.addEventListener("click", () => {
-      let cartCount = Number(shoppingCart.length);
-      myHeaderCartCount.textContent = cartCount;
-      const selectedProduct = JSON.parse(
-        localStorage.getItem("selectedProduct"),
-      );
-      selectedProduct.productCount++;
-      localStorage.setItem("selectedProduct", JSON.stringify(selectedProduct));
-      shoppingCart.push(selectedProduct);
-      localStorage.setItem("shoppingCart", JSON.stringify(shoppingCart));
-      cartCount++;
-      myHeaderCartCount.textContent = cartCount;
-      addToCartHiding(selectedProduct);
-      productQuantityValue.textContent = selectedProduct.productCount;
-    });
-  }
+    productAddToCartBtn.classList.add("dis-none");
+    productQuantityBox.classList.remove("dis-none");
+    productQuantityBox.classList.add("dis-flex");
+    productQuantityValue.textContent = savedProduct.productCount
+  } else if (savedProduct?.productCount === 0 || !savedProduct) {
+    productAddToCartBtn.classList.remove("dis-none");
+    productQuantityBox.classList.add("dis-none");
+    productQuantityBox.classList.remove("dis-flex");
+    // selectedProduct.productCount = 0
+  } 
+
 });
 
 descriptionTab.addEventListener("click", () => {
@@ -283,4 +319,25 @@ const defaultThumbnail = [...allThumbnails].find(
 defaultThumbnail.classList.add("activated-thumbnail");
 allThumbnails.forEach((thumbnail) => {
   thumbnailChanging(thumbnail);
+});
+
+// Add to Cart Event Listener
+productAddToCartBtn.addEventListener("click", () => {
+  addToShoppingCart();
+  // renderShoppedItemContainer();
+});
+
+allIncreaseBtns = document.querySelectorAll(".product-quantity-increasebtn");
+allIncreaseBtns.forEach((button) => {
+  button.addEventListener("click", (event) => {
+    increaseButton(event);
+  });
+});
+
+allDecreaseBtns = document.querySelectorAll(".product-quantity-decreasebtn");
+allDecreaseBtns.forEach((button) => {
+  button.addEventListener("click", (event) => {
+    decreaseButton(event);
+    productCountZero(event);
+  });
 });
