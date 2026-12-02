@@ -29,6 +29,7 @@ header h1 span {
     display: flex;
     align-items: center;
     gap: 6px;
+    text-decoration: none;
 }
 
 #my-cart p {
@@ -139,109 +140,6 @@ main {
 .product-subTitle {
     font-size: 13px;
 }
-
-/* #cart-box {
-    background-color: #fff;
-    border: 1px var(--tags);
-    border-radius: 1rem;
-    padding: 12px;
-    margin-top: 30px;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
-}
-
-#cart-box-toptitle {
-    font-size: 13px;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: bold;
-    color: #729a6b;
-    letter-spacing: 2px;
-}
-
-#cart-value-number {
-    color: var(--tags);
-}
-
-.sub-total {
-    display: none;
-    justify-content: space-between;
-    margin: 0px 10px;
-    align-items: center;
-    margin-top: 10px;
-}
-
-.sub-total h3 {
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-size: 15px;
-}
-
-.sub-total p {
-    color: black;
-    font-size: 20px;
-    color: #20730f;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-}
-
-.product-in-cart {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    border-bottom: 2px solid #f7f6ea;
-}
-
-.creat-product-in-cart-price-rem-div {
-    display: flex;
-    justify-content: space-between;
-    gap: 13px;
-    align-items: center;
-}
-
-#cart {
-    display: flex;
-}
-
-.product-in-cart-name {
-    color: black;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-size: 16px;
-}
-
-.creat-product-in-cart-price {
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-size: 15px;
-    color: black;
-}
-
-.product-in-cart-btn {
-    height: 30px;
-    border-radius: 0.5rem;
-    border: none;
-    color: rgb(232, 114, 114);
-    background-color: #e2b5b5;
-    font-size: 13px;
-    transition: color, transform;
-    transition-duration: 0.3s;
-}
-
-.clear-all-btn:hover {
-    transform: scale(1.1);
-    cursor: pointer;
-}
-
-.clear-all-btn:active {
-    background-color: #9f9898;
-    color: #707170;
-}
-
-.product-in-cart-btn:hover {
-    transform: scale(1.1);
-    cursor: pointer;
-}
-
-.product-in-cart-btn:active {
-    background-color: #dc9b9b;
-    color: #e86464;
-} */
 
 .dis-none {
     display: none;
