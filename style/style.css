@@ -112,6 +112,11 @@ main {
     transition: color, transform;
     transition-duration: 0.3s;
     color: #fff;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    font-family: justify;
+    font-weight: bold;
+    width: 100px;
 }
 
 .add-to-cart-btn:hover {

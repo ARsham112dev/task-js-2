@@ -24,7 +24,7 @@ export const products = [
   {
     id: "zkjyv",
     pName: "Everyday Sneakers",
-    image: new URL(`${imagePath}mens-air-jordan-shoes.jpeg`, import.meta.url)
+    image: new URL(`${imagePath}shoes-2.jpg`, import.meta.url)
       .href,
     price: 80,
     topTitle: "FOOT WEAR",
@@ -34,7 +34,7 @@ export const products = [
     productCount: 0,
     stockStatus: "in Stock",
     shippingBenefit: "Free shipping on orders over $50",
-    img2: new URL(`${imagePath}shoes-2.jpg`, import.meta.url).href,
+    img2: new URL(`${imagePath}mens-air-jordan-shoes.jpeg`, import.meta.url).href,
     img3: new URL(`${imagePath}shoes-3.jpg`, import.meta.url).href,
     img4: new URL(`${imagePath}shoes-4.jpg`, import.meta.url).href,
     tabContent:
@@ -45,7 +45,7 @@ export const products = [
   {
     id: "czcqw",
     pName: "Classic Wristwatch",
-    image: new URL(`${imagePath}watch-img.jpg`, import.meta.url).href,
+    image: new URL(`${imagePath}watch-1.jpg`, import.meta.url).href,
     price: 120,
     topTitle: "ACCESSORIES",
     subTitle: "Timeless Looks For Everyday",
