@@ -3,8 +3,6 @@ import { products } from "./modules/products.js";
 
 // Retrieve saved product and shopping cart data
 const selectedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
-const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
-
 // Store references to dynamic elements
 let allThumbnails;
 let allIncreaseBtns;
@@ -12,10 +10,8 @@ let allDecreaseBtns;
 
 // Select DOM Elements
 const myHeaderCartCount = document.getElementById("my-cart-number");
-const productSection = document.getElementById("product");
 const productImgs = document.getElementById("product-imgs");
 const productDetails = document.getElementById("product-details");
-const tabsContainer = document.querySelector(".tabs");
 const descriptionTab = document.querySelector(".Description-tab");
 const reviewsTab = document.querySelector(".reviews-tab");
 const specificationsTab = document.querySelector(".specifications-tab");
