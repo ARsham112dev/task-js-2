@@ -34,7 +34,7 @@ export const products = [
     productCount: 0,
     stockStatus: "in Stock",
     shippingBenefit: "Free shipping on orders over $50",
-    img2: new URL(`${imagePath}mens-air-jordan-shoes.jpeg`, import.meta.url).href,
+    img2: new URL(`${imagePath}shoes-1.jpg`, import.meta.url).href,
     img3: new URL(`${imagePath}shoes-3.jpg`, import.meta.url).href,
     img4: new URL(`${imagePath}shoes-4.jpg`, import.meta.url).href,
     tabContent:
