@@ -1,28 +1,105 @@
 :root {
     --tags: rgb(185, 195, 185);
+    --back-ground-header: #191C1E;
+    --background: #111315;
+    --card-background: #222629;
+    --gold-primary: #C6A15B;
+    --gold-hover: #D8B978;
+    --gold-soft: #3A3020;
+    --primary-text: #F5F1E8;
+    --border: #34383A;
+    --seccondery-text: #777b7b;
 }
 
+
+@font-face {
+    font-family: "Zodiak-thin";
+    src: url("../assets/fonts/Zodiak-Thin.otf") format("opentype");
+    font-weight: 100;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Zodiak-bold";
+    src: url("../assets/fonts/Zodiak-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Zodiak-italic";
+    src: url("../assets/fonts/Zodiak-BoldItalic.otf") format("opentype");
+    font-weight: 700;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Zodiak";
+    src: url("../assets/fonts/Zodiak-Extrabold.otf") format("opentype");
+    font-weight: 800;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Zodiak";
+    src: url("../assets/fonts/Zodiak-ExtraboldItalic.otf") format("opentype");
+    font-weight: 800;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Zodiak";
+    src: url("../assets/fonts/Zodiak-Black.otf") format("opentype");
+    font-weight: 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Zodiak";
+    src: url("../assets/fonts/Zodiak-BlackItalic.otf") format("opentype");
+    font-weight: 900;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Zodiak";
+    src: url("../assets/fonts/Zodiak-ThinItalic.otf") format("opentype");
+    font-weight: 100;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Zodiak";
+    src: url("../assets/fonts/Zodiak-LightItalic.otf") format("opentype");
+    font-weight: 300;
+    font-style: italic;
+}
 
 
 body {
     overflow-x: hidden;
     width: 100%;
     margin: 0;
-    background-color: #f7f6ea;
+    background-color: var(--background);
+    font-family: "zodiak-bold", sans-serif;
 }
 
 header {
     display: flex;
     justify-content: space-between;
-    padding: 0px 200px;
+    padding: 6px 200px;
+    background-color: var(--back-ground-header);
+    margin: 0;
 }
 
 header h1 {
     font-size: 25px;
+    color: var(--primary-text);
+    margin: 6px 0;
 }
 
 header h1 span {
-    color: #20730f;
+    color: var(--seccondery-text);
 }
 
 #my-cart {
@@ -33,23 +110,28 @@ header h1 span {
 }
 
 #my-cart p {
-    color: black;
+    color: var(--primary-text);
     font-weight: bold;
+    font-family: "zodiak-thin", sans-serif;
+    margin: 3px 0;
 }
 
 #my-cart img {
-    width: 20px;
+    width: 25px;
+    height: 20px;
 }
+
 
 #my-cart-number {
     display: flex;
     justify-content: center;
+    align-items: center;
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background-color: green;
-    color: #ffff;
-
+    background-color: var(--gold-primary);
+    color: var(--primary-text);
+    font-family: "zodiak-thin", sans-serif;
 }
 
 main {
@@ -62,8 +144,12 @@ main {
     align-items: center;
 }
 
+#collection-title h2 {
+    color: var(--primary-text);
+}
+
 #Collection-title p {
-    color: var(--tags);
+    color: var(--gold-primary);
     font-size: 9px;
     font-weight: bold;
 
@@ -77,9 +163,10 @@ main {
 
 .product {
     border-radius: 0.5rem;
-    background-color: #fff;
+    background-color: var(--card-background);
     border-radius: 1rem;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    font-family: "Inter", sans-serif;
 }
 
 .product-img {
@@ -90,6 +177,15 @@ main {
 
 }
 
+.product-subTitle {
+    color: var(--primary-text);
+}
+
+.product h3 {
+    color: var(--primary-text);
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
 .product-footer {
     display: flex;
     justify-content: space-between;
@@ -98,30 +194,32 @@ main {
 }
 
 .product-price {
-    color: black;
+    color: var(--gold-hover);
     font-size: 20px;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
 .add-to-cart-btn {
     height: 30px;
     border-radius: .5rem;
-    background-color: #20730f;
+    background-color: var(--gold-primary);
     border: none;
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
     transition: color, transform;
     transition-duration: 0.3s;
-    color: #fff;
+    color: #171717;
     letter-spacing: 1px;
     white-space: nowrap;
     font-family: justify;
-    font-weight: bold;
+    font-weight: 500;
     width: 100px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
 .add-to-cart-btn:hover {
     transform: scale(1.1);
     cursor: pointer;
+    background-color: var(--gold-hover);
 
 }
 
@@ -137,7 +235,7 @@ main {
     font-size: 13px;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     font-weight: bold;
-    color: #729a6b;
+    color: var(--gold-primary);
     letter-spacing: 2px;
     margin-bottom: 0;
 }
@@ -171,8 +269,8 @@ main {
     justify-content: space-between;
     gap: 12px;
     padding: 6px 10px;
-    background-color: #f1f5f9;
-    border: 1px solid #e2e8f0;
+    background-color: var(--gold-primary);
+    border: 1px solid var(--border);
     border-radius: 10px;
     width: 100px;
     height: 36px;
@@ -184,8 +282,8 @@ main {
     height: 28px;
     border: none;
     border-radius: 7px;
-    background-color: #ffffff;
-    color: #334155;
+    background-color: var(--gold-soft);
+    color: var(--primary-text);
     font-size: 20px;
     font-weight: 600;
     cursor: pointer;
@@ -194,14 +292,14 @@ main {
 
 .quantity-increase:hover,
 .quantity-decrease:hover {
-    background-color: #2563eb;
+    background-color: #D9B950;
     color: #ffffff;
 }
 
 .quantity-box p {
     font-size: 15px;
     font-weight: 600;
-    color: #1e293b;
+    color: var(--border);
     min-width: 15px;
     text-align: center;
     margin: 0;
@@ -342,7 +440,8 @@ main {
     .product-price {
         font-size: 15px;
     }
-    .add-to-cart-btn{
+
+    .add-to-cart-btn {
         font-size: 10px;
         height: 20px;
     }

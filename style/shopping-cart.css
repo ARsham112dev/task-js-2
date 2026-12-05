@@ -1,9 +1,138 @@
 :root {
-    --tags: rgb(133, 228, 133);
-    --text-btn: rgb(61, 233, 78);
+    --tags: rgb(185, 195, 185);
+    --back-ground-header: #191C1E;
+    --background: #111315;
+    --card-background: #222629;
+    --gold-primary: #C6A15B;
+    --gold-hover: #D8B978;
+    --gold-soft: #3A3020;
+    --primary-text: #F5F1E8;
+    --border: #34383A;
+    --seccondery-text: #777b7b;
 }
 
-main{
+
+@font-face {
+    font-family: "Zodiak-thin";
+    src: url("../assets/fonts/Zodiak-Thin.otf") format("opentype");
+    font-weight: 100;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Zodiak-bold";
+    src: url("../assets/fonts/Zodiak-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Zodiak-italic";
+    src: url("../assets/fonts/Zodiak-BoldItalic.otf") format("opentype");
+    font-weight: 700;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Zodiak";
+    src: url("../assets/fonts/Zodiak-Extrabold.otf") format("opentype");
+    font-weight: 800;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Zodiak";
+    src: url("../assets/fonts/Zodiak-ExtraboldItalic.otf") format("opentype");
+    font-weight: 800;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Zodiak";
+    src: url("../assets/fonts/Zodiak-Black.otf") format("opentype");
+    font-weight: 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Zodiak";
+    src: url("../assets/fonts/Zodiak-BlackItalic.otf") format("opentype");
+    font-weight: 900;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Zodiak";
+    src: url("../assets/fonts/Zodiak-ThinItalic.otf") format("opentype");
+    font-weight: 100;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Zodiak";
+    src: url("../assets/fonts/Zodiak-LightItalic.otf") format("opentype");
+    font-weight: 300;
+    font-style: italic;
+}
+
+
+body {
+    overflow-x: hidden;
+    width: 100%;
+    margin: 0;
+    background-color: var(--background);
+    font-family: "zodiak-bold", sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 200px;
+    background-color: var(--back-ground-header);
+    margin: 0;
+}
+
+header h1 {
+    font-size: 25px;
+    color: var(--primary-text);
+    margin: 6px 0;
+}
+
+header h1 span {
+    color: var(--seccondery-text);
+}
+
+#my-cart {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+}
+
+#my-cart p {
+    color: var(--primary-text);
+    font-weight: bold;
+    font-family: "zodiak-thin", sans-serif;
+    margin: 3px 0;
+}
+
+#my-cart img {
+    width: 20px;
+}
+
+#my-cart-number {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--gold-primary);
+    color: var(--primary-text);
+    font-family: "zodiak-thin", sans-serif;
+}
+
+main {
     display: flex;
     justify-content: center;
 }
@@ -12,8 +141,9 @@ body {
     overflow-x: hidden;
     width: 100%;
     margin: 0;
-    background-color: #f7f6ea;
+    background-color: var(--background);
 }
+
 .empty-state {
     width: 70%;
     flex-direction: column;
@@ -27,6 +157,7 @@ body {
     width: 90px;
     margin-top: 15px;
 }
+
 
 
 #cart {
@@ -44,9 +175,10 @@ body {
     width: 70px;
     height: 35px;
     border-radius: 0.5rem;
-    background-color: #ffff;
-    color: var(--tags);
-    border: 2px solid var(--tags);
+    background-color: var(--gold-primary);
+    color: #171717;
+    border: 2px solid var(--border);
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     transition: color, transform;
     transition-duration: 0.3s;
 }
@@ -55,12 +187,9 @@ body {
     margin-top: 0;
 }
 
-p {
-    color: var(--tags);
-}
 
 #cart-box {
-    background-color: #fff;
+    background-color: var(--card-background);
     border: 1px var(--tags);
     border-radius: 1rem;
     padding: 12px;
@@ -69,16 +198,21 @@ p {
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
 }
 
-#cart-box-toptitle {
-    font-size: 13px;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: bold;
-    color: #729a6b;
+#cart-box-uptitle {
+    font-size: 11px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-weight: 600;
+    color: var(--gold-primary);
     letter-spacing: 2px;
 }
 
+#cart-box h2 {
+    color: var(--primary-text);
+    font-family: "zodiak-bold", sans-serif;
+}
+
 #cart-value-number {
-    color: var(--tags);
+    color: var(--gold-primary);
 }
 
 .sub-total {
@@ -89,15 +223,16 @@ p {
 }
 
 .sub-total h3 {
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     font-size: 15px;
+    color: var(--primary-text);
 }
 
 .sub-total p {
     color: black;
     font-size: 20px;
-    color: #20730f;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: var(--gold-primary);
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
 .shopped-item-container {
@@ -117,93 +252,70 @@ p {
 
 
 .shopped-item-name {
-    color: black;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: var(--primary-text);
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     font-size: 16px;
 }
 
 .shopped-item-price {
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     font-size: 15px;
-    color: black;
+    color: var(--gold-primary);
 }
 
 .shopped-item-btn {
-    height: 30px;
-    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
     border: none;
-    color: rgb(232, 114, 114);
-    background-color: #e2b5b5;
+    border-radius: 8px;
+    background-color: #B85C5C;
+    color: #FFFFFF;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif, sans-serif;
     font-size: 13px;
-    transition: color, transform;
-    transition-duration: 0.3s;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.shopped-item-count {
+    color: var(--gold-primary);
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
 .clear-all-btn:hover {
     transform: scale(1.1);
     cursor: pointer;
+    background-color: var(--gold-hover);
 }
 
 .clear-all-btn:active {
-    background-color: #9f9898;
+    background-color: var(--gold-primary);
     color: #707170;
 }
 
-.product-in-cart-btn:hover {
+.shopped-item-btn:hover {
     transform: scale(1.1);
     cursor: pointer;
 }
 
-.product-in-cart-btn:active {
+.shopped-item-btn:active {
     background-color: #dc9b9b;
     color: #e86464;
 }
 
 .empty-state p {
-    color: #1e293b;
-    font-weight: bold;
+    color: var(--gold-primary);
+    font-family: "zodiak-thin", sans-serif;
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    padding: 0px 200px;
+.empty-state img {
+    width: 320px;
+    height: 200px;
 }
 
-header h1 {
-    font-size: 25px;
-}
-
-header h1 span {
-    color: #20730f;
-}
-
-#my-cart {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    text-decoration: none;
-}
-
-#my-cart p {
-    color: black;
-    font-weight: bold;
-}
-
-#my-cart img {
-    width: 20px;
-}
-
-#my-cart-number {
-    display: flex;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background-color: green;
-    color: #ffff;
-
-}
 .product-subTitle {
     font-size: 13px;
 }
