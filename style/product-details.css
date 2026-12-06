@@ -36,6 +36,7 @@
 
 html {
     margin: 0;
+    height: 100vh;
 }
 
 * {
@@ -59,7 +60,7 @@ header {
     margin: 0;
     display: flex;
     justify-content: space-between;
-    padding: 0px 200px;
+    padding: 0px 10%;
     background-color: var(--back-ground-header);
     font-family: "zodiak-bold", sans-serif;
     color: var(--primary-text);
@@ -107,7 +108,7 @@ header h1 span {
     display: flex;
     position: absolute;
     right: 29px;
-    bottom: 22px;
+    bottom: 20px;
     justify-content: center;
     align-items: center;
     width: 20px;
@@ -333,6 +334,7 @@ header h1 span {
 .activated-tab {
     transform: scale(1.1);
     color: var(--gold-hover);
+    border-bottom: solid 4px var(--gold-primary);
 }
 
 #tab-content {
@@ -367,4 +369,114 @@ header h1 span {
 .activated-thumbnail {
     transform: scale(1.1);
     border: solid 3px var(--gold-primary);
+}
+
+hr{
+    margin: 0;
+    border: none;
+    height: 0.5px;
+    background-color: #555;
+}
+
+@media(max-width:470px) {
+    #product {
+        flex-direction: column;
+        padding: 0;
+    }
+
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+    }
+
+    #product-imgs {
+        flex-direction: column;
+    }
+
+    .gallery-image {
+        flex-direction: row;
+    }
+
+    #product-details {
+        width: 100%;
+        margin: 0px 10%;
+    }
+
+    .product-tag {
+        margin-left: 5%;
+        font-size: 11px;
+    }
+
+    .product-name {
+        margin: 5%;
+        font-size: 23px;
+    }
+
+    .product-description-container {
+        margin-left: 5%;
+    }
+
+    .product-description {
+        width: 100%;
+    }
+
+    .product-highlights-container {
+        gap: 20px;
+    }
+
+    .product-add-to-cart-btn {
+        width: 90%;
+        margin: 4px 0;
+    }
+
+    .product-footer {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        background-color: var(--card-background);
+        z-index: 5;
+        padding: 8px 0;
+        margin: 0;
+        border: none;
+        border-top-left-radius: 2rem;
+        border-top-right-radius: 2rem;
+        display: flex;
+        justify-content: center;
+    }
+
+    .product-quantity-box {
+        width: 90%;
+        margin: 4px 0;
+        height: 40px;
+        padding: 0;
+    }
+
+    #tab-list {
+        margin: 0;
+        padding-top: 15px;
+        padding-bottom: 70px;
+    }
+
+    .tabs {
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        border: none;
+        align-items: stretch;
+        margin: 0;
+    }
+
+    .Description-tab,
+    .reviews-tab,
+    .specifications-tab {
+        font-size: 14px;
+        margin: 0;
+        padding: 0;
+    }
+    #tab-content{
+        width: 95%;
+        padding: 5px 10px;
+        font-size: 12px;
+    }
 }
