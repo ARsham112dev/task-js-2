@@ -33,48 +33,6 @@
     font-style: italic;
 }
 
-@font-face {
-    font-family: "Zodiak";
-    src: url("../assets/fonts/Zodiak-Extrabold.otf") format("opentype");
-    font-weight: 800;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: "Zodiak";
-    src: url("../assets/fonts/Zodiak-ExtraboldItalic.otf") format("opentype");
-    font-weight: 800;
-    font-style: italic;
-}
-
-@font-face {
-    font-family: "Zodiak";
-    src: url("../assets/fonts/Zodiak-Black.otf") format("opentype");
-    font-weight: 900;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: "Zodiak";
-    src: url("../assets/fonts/Zodiak-BlackItalic.otf") format("opentype");
-    font-weight: 900;
-    font-style: italic;
-}
-
-@font-face {
-    font-family: "Zodiak";
-    src: url("../assets/fonts/Zodiak-ThinItalic.otf") format("opentype");
-    font-weight: 100;
-    font-style: italic;
-}
-
-@font-face {
-    font-family: "Zodiak";
-    src: url("../assets/fonts/Zodiak-LightItalic.otf") format("opentype");
-    font-weight: 300;
-    font-style: italic;
-}
-
 
 body {
     overflow-x: hidden;
