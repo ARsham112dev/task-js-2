@@ -13,15 +13,15 @@
 
 
 @font-face {
-    font-family: "montserrat-bold" ;
-    src: url("../assets/fonts/Zodiak-Bold.otf") ;
+    font-family: "montserrat-bold";
+    src: url("../assets/fonts/Zodiak-Bold.otf");
     font-weight: 700;
     font-style: normal;
 }
 
 @font-face {
-    font-family: "montserrat" ;
-    src: url("../assets/fonts/Zodiak-Bold.otf") ;
+    font-family: "montserrat";
+    src: url("../assets/fonts/Zodiak-Bold.otf");
     font-weight: 300;
     font-style: normal;
 }
@@ -237,7 +237,8 @@ body {
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    border-bottom: 2px solid #f7f6ea;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 15px;
 }
 
 .shopped-item-details {
@@ -355,23 +356,45 @@ body {
     flex-direction: row;
 }
 
+#cart span {
+    color: var(--gold-primary);
+}
+
+
 @media(max-width:480px) {
     #cart-box {
         width: 85%;
     }
-    #cart img{
+
+    #cart img {
         width: 220px;
         height: 100px;
         object-fit: cover;
     }
-    #cart p{
+
+    #cart p {
         font-size: 13px;
         width: 100%;
     }
-    #cart-box-uptitle{
+
+    #cart span {
+        font-size: 10px;
+        color: #777b7b;
+    }
+
+    #cart-box-uptitle {
         font-size: 10px;
     }
-    #Shopping-cart-title h2{
+
+    #Shopping-cart-title h2 {
         font-size: 20px;
+    }
+
+    .shopped-item-btn {
+        height: 20px;
+    }
+
+    .clear-all-btn {
+        font-size: 11px;
     }
 }

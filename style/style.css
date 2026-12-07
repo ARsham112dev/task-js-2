@@ -13,15 +13,15 @@
 
 
 @font-face {
-    font-family: "montserrat-bold" ;
-    src: url("../assets/fonts/Zodiak-Bold.otf") ;
+    font-family: "montserrat-bold";
+    src: url("../assets/fonts/Zodiak-Bold.otf");
     font-weight: 700;
     font-style: normal;
 }
 
 @font-face {
-    font-family: "montserrat" ;
-    src: url("../assets/fonts/Zodiak-Bold.otf") ;
+    font-family: "montserrat";
+    src: url("../assets/fonts/Zodiak-Bold.otf");
     font-weight: 300;
     font-style: normal;
 }
@@ -203,6 +203,7 @@ main {
     font-family: justify;
     font-weight: 500;
     width: 100px;
+    font-size: 12px;
     font-family: "montserrat", sans-serif;
 }
 
@@ -374,7 +375,7 @@ main {
     }
 
     .product {
-        width: 90%;
+        width: 100%;
     }
 
     .product-img {
@@ -410,7 +411,7 @@ main {
     }
 
     .product-detailes-link h3 {
-        font-size: 13px;
+        font-size: 12px;
         white-space: nowrap;
         margin: 5px 0px;
 
@@ -422,15 +423,36 @@ main {
     }
 
     .product-price {
-        font-size: 15px;
+        font-size: 13px;
+        transform: scaleY(1.4);
     }
 
     .add-to-cart-btn {
         font-size: 10px;
-        height: 20px;
+        height: 26px;
+        width: 70%;
     }
-    .product-footer{
-        gap: 5px;
+
+    .product-footer {
+        gap: 15px;
         padding: 0px 8px;
+    }
+
+    .quantity-box {
+        width: 80%;
+        height: 26px;
+        font-size: 10px;
+        padding: 0;
+        font-size: 10px;
+        padding: 0 5px;
+
+    }
+
+    .quantity-increase,
+    .quantity-decrease {
+        width: 40%;
+        height: 20px;
+        font-size: 15px;
+        align-items: center;
     }
 }
