@@ -44,7 +44,6 @@ function addToShoppingCart(id) {
   }
 }
 
-
 // Clear All Cart Items
 function increaseButton(event) {
   const productId = event.target.id;
@@ -211,8 +210,8 @@ window.addEventListener("pageshow", () => {
   }
   const products = document.querySelectorAll(".product");
   products.forEach((product) => {
-  const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
-  const checkCart = shoppingCart.find((p) => p.id === product.id)
+    const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+    const checkCart = shoppingCart.find((p) => p.id === product.id);
     if (!checkCart) {
       const productCard = document.getElementById(product.id);
 
@@ -263,4 +262,3 @@ allDecreaseBtns.forEach((button) => {
     productCountZero(event);
   });
 });
-

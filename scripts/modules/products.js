@@ -24,8 +24,7 @@ export const products = [
   {
     id: "zkjyv",
     pName: "Everyday Sneakers",
-    image: new URL(`${imagePath}shoes-2.jpg`, import.meta.url)
-      .href,
+    image: new URL(`${imagePath}shoes-2.jpg`, import.meta.url).href,
     price: 80,
     topTitle: "FOOT WEAR",
     subTitle: "Fresh steps, effortless style",
