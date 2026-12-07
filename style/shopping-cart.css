@@ -13,6 +13,20 @@
 
 
 @font-face {
+    font-family: "montserrat-bold" ;
+    src: url("../assets/fonts/Zodiak-Bold.otf") ;
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "montserrat" ;
+    src: url("../assets/fonts/Zodiak-Bold.otf") ;
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
     font-family: "Zodiak-thin";
     src: url("../assets/fonts/Zodiak-Thin.otf") format("opentype");
     font-weight: 100;
@@ -43,11 +57,13 @@ body {
 }
 
 header {
+    margin: 0;
     display: flex;
     justify-content: space-between;
-    padding: 6px 200px;
+    padding: 0px 10%;
     background-color: var(--back-ground-header);
-    margin: 0;
+    font-family: "zodiak-bold", sans-serif;
+    color: var(--primary-text);
     border: solid 2px var(--border);
     border-bottom-left-radius: 2rem;
     border-bottom-right-radius: 2rem;
@@ -57,6 +73,11 @@ header h1 {
     font-size: 25px;
     color: var(--primary-text);
     margin: 6px 0;
+}
+
+header h1 a {
+    text-decoration: none;
+    color: var(--primary-text);
 }
 
 header h1 span {
@@ -131,7 +152,7 @@ body {
 
 .empty-state img {
     width: 90px;
-    
+
 }
 
 
@@ -154,7 +175,7 @@ body {
     background-color: var(--gold-primary);
     color: #171717;
     border: 2px solid var(--border);
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-family: "montserrat", sans-serif;
     transition: color, transform;
     transition-duration: 0.3s;
 }
@@ -176,7 +197,7 @@ body {
 
 #cart-box-uptitle {
     font-size: 11px;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-family: "montserrat", sans-serif;
     font-weight: 600;
     color: var(--gold-primary);
     letter-spacing: 2px;
@@ -199,7 +220,7 @@ body {
 }
 
 .sub-total h3 {
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-family: "montserrat", sans-serif;
     font-size: 15px;
     color: var(--primary-text);
 }
@@ -208,7 +229,7 @@ body {
     color: black;
     font-size: 20px;
     color: var(--gold-primary);
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-family: "montserrat", sans-serif;
 }
 
 .shopped-item-container {
@@ -229,12 +250,12 @@ body {
 
 .shopped-item-name {
     color: var(--primary-text);
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-family: "montserrat", sans-serif;
     font-size: 16px;
 }
 
 .shopped-item-price {
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-family: "montserrat", sans-serif;
     font-size: 15px;
     color: var(--gold-primary);
 }
@@ -258,7 +279,7 @@ body {
 
 .shopped-item-count {
     color: var(--gold-primary);
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-family: "montserrat", sans-serif;
 }
 
 .clear-all-btn:hover {
@@ -294,7 +315,9 @@ body {
 }
 
 @keyframes goldPulse {
-    0%, 100% {
+
+    0%,
+    100% {
         text-shadow: 0 0 5px rgba(214, 181, 110, 0.25);
     }
 
@@ -330,4 +353,25 @@ body {
 
 .dir-row {
     flex-direction: row;
+}
+
+@media(max-width:480px) {
+    #cart-box {
+        width: 85%;
+    }
+    #cart img{
+        width: 220px;
+        height: 100px;
+        object-fit: cover;
+    }
+    #cart p{
+        font-size: 13px;
+        width: 100%;
+    }
+    #cart-box-uptitle{
+        font-size: 10px;
+    }
+    #Shopping-cart-title h2{
+        font-size: 20px;
+    }
 }

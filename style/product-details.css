@@ -33,6 +33,32 @@
     font-style: italic;
 }
 
+@font-face {
+    font-family: "montserrat-bold";
+    src: url("../assets/fonts/Zodiak-Bold.otf");
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "montserrat";
+    src: url("../assets/fonts/Zodiak-Bold.otf");
+    font-weight: 300;
+    font-style: normal;
+}
+
+@keyframes goldPulse {
+
+    0%,
+    100% {
+        text-shadow: 0 0 5px rgba(214, 181, 110, 0.25);
+    }
+
+    50% {
+        text-shadow: 0 0 15px rgba(214, 181, 110, 0.8);
+    }
+}
+
 
 html {
     margin: 0;
@@ -71,6 +97,11 @@ header {
 
 header h1 {
     font-size: 25px;
+}
+
+header h1 a {
+    text-decoration: none;
+    color: var(--primary-text);
 }
 
 header h1 span {
@@ -193,7 +224,7 @@ header h1 span {
     color: var(--text-btn);
     font-weight: bold;
     margin: 6px 0px;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-family: "montserrat", sans-serif;
     color: var(--gold-hover);
 }
 
@@ -202,7 +233,7 @@ header h1 span {
     font-size: 16px;
     font-weight: 400;
     margin: 6px 0px;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-family: "montserrat", sans-serif;
     color: var(--primary-text);
 }
 
@@ -216,17 +247,24 @@ header h1 span {
     font-size: 13px;
     font-weight: bold;
     color: var(--gold-primary);
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-family: "montserrat", sans-serif;
+    animation: goldPulse 2s ease-in-out infinite;
+
 
 }
 
 .product-stock-status {
     display: flex;
     gap: 4px;
+    font-size: 14px;
     flex-direction: row-reverse;
     justify-content: flex-end;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-family: "montserrat", sans-serif;
     color: var(--gold-primary);
+    animation: goldPulse 2s ease-in-out infinite;
+    align-items: center;
+
+
 }
 
 
@@ -236,6 +274,8 @@ header h1 span {
     justify-content: flex-end;
     gap: 4px;
     align-items: center;
+    font-size: 14px;
+
 }
 
 .product-quantity-box {
@@ -274,7 +314,7 @@ header h1 span {
     font-size: 15px;
     font-weight: 600;
     color: var(--border);
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-family: "montserrat", sans-serif;
 
     min-width: 15px;
     text-align: center;
@@ -291,7 +331,7 @@ header h1 span {
     letter-spacing: 2px;
     font-weight: 400;
     transition: color, transform;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-family: "montserrat", sans-serif;
     transition-duration: 0.3s;
 }
 
@@ -307,8 +347,8 @@ header h1 span {
 }
 
 .tabs {
-    border-bottom: solid 2px var(--tags);
     display: flex;
+    margin: 0;
     gap: 16px;
 }
 
@@ -322,6 +362,7 @@ header h1 span {
     font-size: 18px;
     transition: color, transform;
     transition-duration: 0.2s;
+    margin: 0;
 }
 
 .Description-tab:hover,
@@ -343,7 +384,7 @@ header h1 span {
     font-size: 14px;
     word-spacing: 4px;
     color: var(--primary-text);
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-family: "montserrat", sans-serif;
 }
 
 .dis-none {
@@ -371,7 +412,7 @@ header h1 span {
     border: solid 3px var(--gold-primary);
 }
 
-hr{
+hr {
     margin: 0;
     border: none;
     height: 0.5px;
@@ -454,7 +495,7 @@ hr{
 
     #tab-list {
         margin: 0;
-        padding-top: 15px;
+        padding-top: 5px;
         padding-bottom: 70px;
     }
 
@@ -474,9 +515,24 @@ hr{
         margin: 0;
         padding: 0;
     }
-    #tab-content{
+
+    #tab-content {
         width: 95%;
         padding: 5px 10px;
         font-size: 12px;
+    }
+
+    #product-details {
+        border-bottom: solid 2px var(--border);
+    }
+
+    .product-stock-status {
+        font-size: 12px;
+        align-items: center;
+    }
+
+    .product-shipping-status {
+        font-size: 12px;
+        align-items: center;
     }
 }
