@@ -1,6 +1,3 @@
-// Import the products data
-import { products } from "./modules/products.js";
-
 // Retrieve saved product and shopping cart data
 const selectedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
 // Store references to dynamic elements
