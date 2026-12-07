@@ -91,7 +91,7 @@ function findQuantityBox(button) {
   const quantityBox = productCard.querySelector(".quantity-box");
   quantityBox.classList.remove("dis-none");
   quantityBox.classList.add("dis-flex");
-}
+} 
 
 // Render Product Cards
 products.map((product) => {

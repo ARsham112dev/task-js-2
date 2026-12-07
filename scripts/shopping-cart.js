@@ -51,7 +51,7 @@ function renderShoppedItemRemBtn(selectedProduct, productInCartDetails) {
   shoppedItemRemBtn.id = selectedProduct.id;
   shoppedItemRemBtn.className = "shopped-item-btn";
 }
-
+ 
 // Render the Product Quantity in the Cart
 function renderShoppedItemCount(selectedProduct, productInCartDetails) {
   const creatShoppedItemCount = document.createElement("p");

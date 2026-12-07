@@ -4,7 +4,7 @@ const selectedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
 let allThumbnails;
 let allIncreaseBtns;
 let allDecreaseBtns;
-
+ 
 // Select DOM Elements
 const myHeaderCartCount = document.getElementById("my-cart-number");
 const productImgs = document.getElementById("product-imgs");

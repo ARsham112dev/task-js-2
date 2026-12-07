@@ -82,3 +82,4 @@ export const products = [
       "Type: Everyday Backpack | Material: Polyester | Closure: Zipper | Compartments: Multiple Pockets | Carrying Style: Shoulder Straps | Usage: School, Work & Travel",
   },
 ];
+ 
