@@ -147,9 +147,9 @@ main {
 }
 
 #products {
-    display: flex;
+    display: grid;
     gap: 15px;
-    justify-content: space-around;
+    grid-template-columns: repeat(4, 1fr);
 }
 
 .product {
@@ -158,10 +158,12 @@ main {
     border-radius: 1rem;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
     font-family: "Inter", sans-serif;
+    width: 100%;
 }
 
 .product-img {
-    width: 250px;
+    width: 100%;
+    object-fit: cover;
     height: 250px;
     border-top-right-radius: 1rem;
     border-top-left-radius: 1rem;
@@ -301,14 +303,15 @@ main {
     color: black;
 }
 
-form{
+form {
     display: flex;
     justify-content: flex-start;
     padding-left: 18px;
     align-items: center;
     margin-bottom: 40px;
 }
-.search-bar{
+
+#search-bar {
     height: 40px;
     border-radius: 1.5rem;
     padding: 0 20px;
@@ -319,18 +322,18 @@ form{
     width: 33%;
 }
 
-.chip-list{
+.chip-list {
     display: flex;
     gap: 10px;
 }
 
-.chip{
+.chip {
     border-radius: 1.5rem;
     border: solid 2px var(--gold-primary);
     color: var(--gold-primary);
     height: 40px;
     font-weight: 250;
-    padding: 0  15px;
+    padding: 0 15px;
     background: none;
     text-align: center;
     font-size: 12px;
@@ -338,18 +341,17 @@ form{
 
 }
 
-.active-chip{
+.active-chip {
     border-radius: 1.5rem;
     border: solid 2px var(--gold-primary);
     color: var(--gold-primary);
     height: 40px;
     font-weight: 250;
-    padding: 0  15px;
+    padding: 0 15px;
     background-color: var(--gold-primary);
     color: #111315;
     text-align: center;
-        font-size: 12px;
-
+    font-size: 12px;
     font-family: "zodiak-bold", sans-serif;
 }
 
