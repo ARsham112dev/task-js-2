@@ -54,6 +54,7 @@ body {
     margin: 0;
     background-color: var(--background);
     font-family: "zodiak-bold", sans-serif;
+    padding-bottom: 40px;
 }
 
 header {
@@ -306,20 +307,22 @@ main {
 form {
     display: flex;
     justify-content: flex-start;
-    padding-left: 18px;
     align-items: center;
     margin-bottom: 40px;
+    border-radius: 1.5rem;
 }
 
 #search-bar {
     height: 40px;
-    border-radius: 1.5rem;
-    padding: 0 20px;
+    padding: 0 60px;
     font-family: "zodiak-thin", sans-serif;
     color: var(--seccondery-text);
     font-weight: 500;
-    border: solid 2px var(--gold-hover);
-    width: 33%;
+    border: none;
+    border-left: none;
+    width: 100%;
+    background-color: #F5F1E8;
+    border-radius: 1.5rem;
 }
 
 .chip-list {
@@ -353,6 +356,20 @@ form {
     text-align: center;
     font-size: 12px;
     font-family: "zodiak-bold", sans-serif;
+}
+#search-container{
+    background-color: #F5F1E8;
+    width: 50%;
+    display: flex;
+    border-radius: 1.5rem;
+    align-items: center;
+        position:relative;
+        border: solid var(--gold-hover) 2px;
+
+}
+#search-container img{
+    position: absolute;
+    left: 15px;
 }
 
 
