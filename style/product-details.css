@@ -1,3 +1,23 @@
+html {
+    margin: 0;
+    height: 100vh;
+}
+
+* {
+    margin: 6px 0px;
+}
+
+
+body {
+    width: 100%;
+    margin: 0;
+    background-color: var(--background);
+    font-family: "zodiak-bold", sans-serif;
+}
+
+main {
+    margin: 0;
+}
 :root {
     --tags: rgb(185, 195, 185);
     --back-ground-header: #191C1E;
@@ -11,6 +31,20 @@
     --seccondery-text: #777b7b;
 }
 
+
+@font-face {
+    font-family: "montserrat-bold";
+    src: url("../assets/fonts/Zodiak-Bold.otf");
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "montserrat";
+    src: url("../assets/fonts/Zodiak-Bold.otf");
+    font-weight: 300;
+    font-style: normal;
+}
 
 @font-face {
     font-family: "Zodiak-thin";
@@ -33,42 +67,6 @@
     font-style: italic;
 }
 
-@font-face {
-    font-family: "montserrat-bold";
-    src: url("../assets/fonts/Zodiak-Bold.otf");
-    font-weight: 700;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: "montserrat";
-    src: url("../assets/fonts/Zodiak-Bold.otf");
-    font-weight: 300;
-    font-style: normal;
-}
-
-@keyframes goldPulse {
-
-    0%,
-    100% {
-        text-shadow: 0 0 5px rgba(214, 181, 110, 0.25);
-    }
-
-    50% {
-        text-shadow: 0 0 15px rgba(214, 181, 110, 0.8);
-    }
-}
-
-
-html {
-    margin: 0;
-    height: 100vh;
-}
-
-* {
-    margin: 6px 0px;
-}
-
 
 body {
     overflow-x: hidden;
@@ -76,10 +74,6 @@ body {
     margin: 0;
     background-color: var(--background);
     font-family: "zodiak-bold", sans-serif;
-}
-
-main {
-    margin: 0;
 }
 
 header {
@@ -97,6 +91,8 @@ header {
 
 header h1 {
     font-size: 25px;
+    color: var(--primary-text);
+    margin: 6px 0;
 }
 
 header h1 a {
@@ -108,26 +104,30 @@ header h1 span {
     color: var(--seccondery-text);
 }
 
+.logo{
+    margin: 0;
+}
+
 #my-cart {
     display: flex;
     align-items: center;
     gap: 6px;
     text-decoration: none;
     position: relative;
+    margin: 0;
 }
 
 #my-cart p {
     color: var(--primary-text);
     font-weight: bold;
     font-family: "zodiak-thin", sans-serif;
-    margin: 3px 0;
+    margin: 0;
     z-index: 2;
     border-bottom: solid var(--primary-text) 2px;
     border-left: solid var(--primary-text) 2px;
     border-right: solid var(--primary-text) 2px;
     border-radius: 50%;
     padding: 5px 10px;
-
 }
 
 #my-cart img {
@@ -139,7 +139,7 @@ header h1 span {
     display: flex;
     position: absolute;
     right: 29px;
-    bottom: 20px;
+    bottom: 16px;
     justify-content: center;
     align-items: center;
     width: 20px;
@@ -152,6 +152,7 @@ header h1 span {
     font-size: 10px;
     border-top: solid var(--primary-text) 2px;
 }
+
 
 #product {
     display: flex;
