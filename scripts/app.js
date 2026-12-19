@@ -2,31 +2,38 @@
 import { products } from "./modules/products.js";
 // Shopping Cart Variables
 const shoppingCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
-let filteredProducts = [];
 let addToCartBtn;
 let cartCount = Number(shoppingCart.length);
 let allAddButtons;
 let allIncreaseBtns;
 let allDecreaseBtns;
 let allRedirectLinks;
+let showedProducts = [];
 let ifAllChip = true;
+let searchedProducts;
+let activeCategory = "ALL"
 
 // DOM Elements
 const productsLength = document.getElementById("products-lenght");
 const searchBar = document.getElementById("search-bar");
 const allChip = document.getElementById("all-chip");
+allChip.textContent = "ALL";
 const audioChip = document.getElementById("audio-chip");
+audioChip.textContent = "AUDIO";
 const footwearChip = document.getElementById("footwaer-chip");
+footwearChip.textContent = "FOOTWEAR";
 const accessoriesChip = document.getElementById("accessories-chip");
+accessoriesChip.textContent = "ACCESSORIES";
 const lifestyleChip = document.getElementById("lifestyle-chip");
+lifestyleChip.textContent = "LIFESTYLE";
 const productsSec = document.getElementById("products");
 const myCartCartCount = document.getElementById("my-cart-number");
 
-if (allChip) {
+if (ifAllChip) {
   allChip.classList.replace("chip", "active-chip");
-  filteredProducts = products;
-  productsLength.textContent = products.length;
-  filteredProducts.map((product) => {
+  showedProducts = products;
+  productsLength.textContent = showedProducts.length;
+  showedProducts.map((product) => {
     const creatImg = document.createElement("img");
     const creatProductSection = document.createElement("section");
     const creatProductDetailesLink = document.createElement("a");
@@ -166,7 +173,19 @@ function findQuantityBox(button) {
   quantityBox.classList.remove("dis-none");
   quantityBox.classList.add("dis-flex");
 }
+function filterProducts() {
+  const searchValue = searchBar.value.toLowerCase().trim();
 
+  const productCards = document.querySelectorAll(".product");
+
+  productCards.forEach((card) => {
+    const product = products.find((p) => p.id === card.id);
+    const matchesSearch = product.pName.toLowerCase().includes(searchValue);
+    const matchesCategory =
+      activeCategory === "ALL" || product.topTitle === activeCategory;
+    card.classList.toggle("dis-none", !(matchesCategory && matchesSearch));
+  });
+}
 // Render Product Cards
 allRedirectLinks = document.querySelectorAll(".product-detailes-link");
 allRedirectLinks.forEach((link) => {
@@ -269,114 +288,63 @@ allDecreaseBtns.forEach((button) => {
   });
 });
 
-audioChip.addEventListener("click", () => {
+audioChip.addEventListener("click", (event) => {
+   activeCategory = "AUDIO";
   const otherChip = document.querySelectorAll(".chip, .active-chip");
   otherChip.forEach((chip) => {
     chip.classList.replace("active-chip", "chip");
   });
   audioChip.classList.replace("chip", "active-chip");
-  filteredProducts = products.filter((p) => p.topTitle === "AUDIO");
-  const productCards = document.querySelectorAll(".product");
-  productCards.forEach((card) => {
-    const product = products.find((p) => p.id === card.id);
-    let isVisible;
-    if (product.topTitle === "AUDIO") {
-      isVisible = true;
-    } else {
-      isVisible = false;
-    }
-    card.classList.toggle("dis-none", !isVisible);
-  });
-  productsLength.textContent = filteredProducts.length;
+  filterProducts();
   ifAllChip = false;
+  console.log("showedProducts", showedProducts);
 });
-allChip.addEventListener("click", () => {
+allChip.addEventListener("click", (event) => {
+   activeCategory = "ALL";
   const otherChip = document.querySelectorAll(".chip, .active-chip");
   otherChip.forEach((chip) => {
     chip.classList.replace("active-chip", "chip");
   });
   allChip.classList.replace("chip", "active-chip");
-  filteredProducts = products;
-  const productCards = document.querySelectorAll(".product");
-  productCards.forEach((card) => {
-    card.classList.remove("dis-none");
-  });
-  productsLength.textContent = filteredProducts.length;
+  filterProducts();
+  productsLength.textContent = showedProducts.length;
 });
-lifestyleChip.addEventListener("click", () => {
+lifestyleChip.addEventListener("click", (event) => {
+   activeCategory = "LIFESTYLE";
   const otherChip = document.querySelectorAll(".chip, .active-chip");
   otherChip.forEach((chip) => {
     chip.classList.replace("active-chip", "chip");
   });
   lifestyleChip.classList.replace("chip", "active-chip");
-  filteredProducts = products.filter((p) => p.topTitle === "LIFESTYLE");
-  const productCards = document.querySelectorAll(".product");
-  productCards.forEach((card) => {
-    const product = products.find((p) => p.id === card.id);
-    let isVisible;
-    if (product.topTitle === "LIFESTYLE") {
-      isVisible = true;
-    } else {
-      isVisible = false;
-    }
-    card.classList.toggle("dis-none", !isVisible);
-  });
-  productsLength.textContent = filteredProducts.length;
+  filterProducts();
   ifAllChip = false;
 });
-footwearChip.addEventListener("click", () => {
+footwearChip.addEventListener("click", (event) => {
+   activeCategory = "FOOTWEAR";
+
   const otherChip = document.querySelectorAll(".chip, .active-chip");
   otherChip.forEach((chip) => {
     chip.classList.replace("active-chip", "chip");
   });
   footwearChip.classList.replace("chip", "active-chip");
-  filteredProducts = products.filter((p) => p.topTitle === "FOOTWEAR");
-  const productCards = document.querySelectorAll(".product");
-  productCards.forEach((card) => {
-    const product = products.find((p) => p.id === card.id);
-    let isVisible;
-    if (product.topTitle === "FOOTWEAR") {
-      isVisible = true;
-    } else {
-      isVisible = false;
-    }
-    card.classList.toggle("dis-none", !isVisible);
-  });
-  productsLength.textContent = filteredProducts.length;
+  filterProducts();
   ifAllChip = false;
+  console.log("showedProducts", showedProducts);
 });
-accessoriesChip.addEventListener("click", () => {
+accessoriesChip.addEventListener("click", (event) => {
+   activeCategory = "ACCESSORIES";
+
   const otherChip = document.querySelectorAll(".chip, .active-chip");
   otherChip.forEach((chip) => {
     chip.classList.replace("active-chip", "chip");
   });
   accessoriesChip.classList.replace("chip", "active-chip");
-  filteredProducts = products.filter((p) => p.topTitle === "ACCESSORIES");
-  const productCards = document.querySelectorAll(".product");
-  productCards.forEach((card) => {
-    const product = products.find((p) => p.id === card.id);
-    let isVisible;
-    if (product.topTitle === "ACCESSORIES") {
-      isVisible = true;
-    } else {
-      isVisible = false;
-    }
-    card.classList.toggle("dis-none", !isVisible);
-  });
-  productsLength.textContent = filteredProducts.length;
+  filterProducts();
+
   ifAllChip = false;
+  console.log("showedProducts", showedProducts);
 });
 
 searchBar.addEventListener("input", () => {
-  const searchValue = searchBar.value.toLowerCase();
-  console.log(filteredProducts);
-  const searchedProducts = filteredProducts.filter((p) =>
-    p.pName.toLowerCase().includes(searchValue),
-  );
-  
-  const productCards = document.querySelectorAll(".product")
-  productCards.forEach((card) => {
-    const product = searchedProducts.find((p) => p.id === card.id)
-    card.classList.toggle("dis-none", !product)
-  })
+  filterProducts()
 });
